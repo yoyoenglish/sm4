@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Minds 4 · Unit 3 Danger! — тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1d2340; --muted:#5b6280; --line:#e3e6ef;
+  --alarm:#e5482b; --alarm-ink:#ffffff; --sign:#ffc72c; --sign-ink:#1d2340;
+  --teal:#11a39a; --ok:#1f9d55; --ok-bg:#e7f6ec; --bad:#d23b2a; --bad-bg:#fdecea;
+  --card:#f6f7fb; --back:#fff8e1;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141826; --ink:#eef0f7; --muted:#a7adc4; --line:#2c3247;
+    --card:#1e2336; --back:#2a2614; --ok-bg:#163323; --bad-bg:#3a1a16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141826; --ink:#eef0f7; --muted:#a7adc4; --line:#2c3247;
+  --card:#1e2336; --back:#2a2614; --ok-bg:#163323; --bad-bg:#3a1a16;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+
+/* Hero: hazard tape + title */
+.tape{height:14px;background:repeating-linear-gradient(-45deg,var(--sign) 0 18px,#1d2340 18px 36px)}
+header{padding:22px 0 8px;display:flex;align-items:center;gap:14px}
+.unit{flex:none;width:64px;height:64px;border-radius:50%;background:var(--alarm);color:var(--alarm-ink);display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:36px}
+h1{margin:0;font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1;color:var(--alarm)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 18px}
+nav button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+nav button[aria-selected="true"]{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
+.task{font-family:"Fredoka",sans-serif;font-weight:600;font-size:20px;margin:0 0 4px}
+.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+
+/* Flashcards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.fc{perspective:900px;height:230px}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flipped .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line)}
+.front{background:var(--card)}
+.back{background:var(--back);transform:rotateY(180deg);border-color:var(--sign)}
+.emo{font-size:62px;line-height:1.1}
+.word{margin-top:8px;background:var(--sign);color:var(--sign-ink);border-radius:10px;padding:2px 12px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:22px}
+.def{font-size:16px;font-weight:700}
+.flip-tip{position:absolute;bottom:8px;font-size:12px;color:var(--muted)}
+.say{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:none;background:var(--teal);color:#fff;font-size:18px;display:grid;place-items:center}
+.ru-btn{position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--alarm);background:var(--bg);color:var(--alarm);font-weight:800;font-size:14px}
+.ru{margin-top:10px;color:var(--alarm);font-weight:800;min-height:1.4em}
+.fc .tap{position:absolute;inset:0;border:none;background:none;border-radius:18px}
+
+/* Feedback */
+.fb{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;min-height:48px}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.score{font-weight:800;color:var(--teal);margin:0 0 10px}
+
+/* Match */
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.col{display:flex;flex-direction:column;gap:8px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;text-align:left;font-weight:700;font-size:15px;min-height:52px}
+.tile.w{font-family:"Fredoka",sans-serif;font-size:18px;font-weight:600}
+.tile.sel{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+.tile.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);cursor:default}
+.tile.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* In context */
+.sent{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 16px 16px;font-size:20px;font-weight:700;line-height:1.5;position:relative;padding-right:60px}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--alarm);text-align:center;color:var(--alarm)}
+.gap.filled{border-color:var(--ok);color:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+/* Spell */
+.q-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;position:relative}
+.q-card .def{margin-top:6px}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.row input{flex:1 1 200px;min-width:0;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:20px;background:var(--bg);color:var(--ink)}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--alarm);color:var(--alarm-ink)}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.center{text-align:center}
+.done-box{text-align:center;padding:24px 10px}
+.done-box .emo{font-size:56px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){.fc-in{transition:none}.tile.shake{animation:none}}
+@media (max-width:420px){nav{gap:4px}nav button{padding:7px 11px;font-size:14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.fc{height:220px}.emo{font-size:50px}.word{font-size:18px}.def{font-size:14px}.tile{font-size:14px}.tile.w{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="unit" aria-hidden="true">3</div>
+    <div>
+      <h1>Danger!</h1>
+      <p class="sub">Super Minds 4 · Unit 3 · 12 words</p>
+    </div>
+  </header>
+
+  <nav role="tablist" aria-label="Exercises">
+    <button role="tab" data-tab="cards" aria-selected="true">Cards</button>
+    <button role="tab" data-tab="match" aria-selected="false">Match</button>
+    <button role="tab" data-tab="context" aria-selected="false">In context</button>
+    <button role="tab" data-tab="spell" aria-selected="false">Spell</button>
+  </nav>
+
+  <section id="cards">
+    <p class="task">Look, listen and learn.</p>
+    <p class="hint">Нажми на карточку — увидишь объяснение. 🔊 — послушать, RU — перевод.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="match" class="hidden">
+    <p class="task">Match the word and its meaning.</p>
+    <p class="hint">Нажми на слово, потом на его объяснение.</p>
+    <p class="score" id="m-score"></p>
+    <div id="m-area"></div>
+    <div class="fb" id="m-fb" role="status"></div>
+  </section>
+
+  <section id="context" class="hidden">
+    <p class="task">Read and complete the sentence.</p>
+    <p class="hint">Прочитай предложение и выбери слово, которое подходит в пропуск.</p>
+    <p class="score" id="c-score"></p>
+    <div id="c-area"></div>
+    <div class="fb" id="c-fb" role="status"></div>
+  </section>
+
+  <section id="spell" class="hidden">
+    <p class="task">Read, listen and write the word.</p>
+    <p class="hint">Прочитай объяснение и напиши слово по-английски.</p>
+    <p class="score" id="s-score"></p>
+    <div id="s-area"></div>
+    <div class="fb" id="s-fb" role="status"></div>
+  </section>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<script>
+const WORDS = [
+  {en:"fire", ru:"огонь, пожар", e:"🔥", def:"Hot red and yellow flames. They can burn a house, a tree or a car."},
+  {en:"flood", ru:"наводнение", e:"🌊", def:"Too much water after a lot of rain. Water covers roads, fields and houses."},
+  {en:"emergency services", ru:"экстренные службы", e:"🚨", def:"Police, firefighters and ambulance people. They come fast when something very bad happens."},
+  {en:"police car", ru:"полицейская машина", e:"🚓", def:"A car with blue lights and a loud siren. It helps to catch thieves."},
+  {en:"police officer", ru:"полицейский, сотрудник полиции", e:"👮", def:"A person in a uniform. He or she catches thieves and keeps people safe."},
+  {en:"fire engine", ru:"пожарная машина", e:"🚒", def:"A big red truck with water and long ladders. It goes to burning houses."},
+  {en:"firefighter", ru:"пожарный", e:"🧑‍🚒", def:"A person whose job is to stop flames and save people from burning houses."},
+  {en:"ambulance", ru:"машина скорой помощи", e:"🚑", def:"A van with lights and a siren. It takes sick or hurt people to hospital fast."},
+  {en:"paramedic", ru:"фельдшер скорой помощи", e:"🧑‍⚕️", def:"A person who helps hurt people at an accident. He or she is not a doctor or a nurse."},
+  {en:"lightning", ru:"молния", e:"⚡", def:"A very bright flash of light in the sky in a storm."},
+  {en:"awful", ru:"ужасный, очень плохой", e:"😖", def:"Very, very bad. Not nice at all!"},
+  {en:"danger", ru:"опасность", e:"⚠️", def:"Something that can hurt you. Be careful!"}
+];
+
+/* Подсказки к типичным ошибкам в написании */
+const SPELL_TIPS = {
+  "lightning":"Внимание: lightning пишется без буквы e в середине. Lightening — это совсем другое слово.",
+  "awful":"В awful одна буква l в конце: aw-ful.",
+  "ambulance":"Окончание -ance: am-bu-lance.",
+  "paramedic":"Пишется слитно: para-medic.",
+  "firefighter":"Пишется одним словом: fire + fighter.",
+  "fire engine":"Два слова: fire engine.",
+  "police officer":"Два слова, в officer две буквы f.",
+  "emergency services":"Два слова: emergency + services. В emergency — буква g, а не j.",
+  "danger":"Читается «дэйнджэ», но пишется d-a-n-g-e-r.",
+  "flood":"Две буквы o, но читается коротко — «флад».",
+  "police car":"Два слова: police car.",
+  "fire":"Четыре буквы: f-i-r-e."
+};
+
+/* ---------- Озвучка ---------- */
+let voice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  const pref = ["Serena","Kate","Martha","Daniel","Arthur","Google UK English Female","Google UK English Male","Microsoft Libby","Microsoft Sonia"];
+  for(const name of pref){ const v = vs.find(x => x.name.includes(name) && x.lang.startsWith("en")); if(v){ voice = v; return; } }
+  voice = vs.find(x => x.lang === "en-GB") || vs.find(x => x.lang.startsWith("en")) || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if(voice) u.voice = voice;
+  u.lang = voice ? voice.lang : "en-GB";
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Помощники ---------- */
+const $ = s => document.querySelector(s);
+const shuffle = a => { const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fb(id, cls, text){ const el = $(id); el.className = "fb " + (cls||""); el.textContent = text || ""; }
+const PRAISE = ["Верно!","Отлично!","Молодец!","Точно!","Супер!"];
+const praise = () => PRAISE[Math.floor(Math.random()*PRAISE.length)];
+
+/* ---------- Вкладки ---------- */
+const started = {};
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  ["cards","match","context","spell"].forEach(t => $("#"+t).classList.toggle("hidden", t !== b.dataset.tab));
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  const t = b.dataset.tab;
+  if(!started[t]){ started[t] = true; ({match:startMatch, context:startContext, spell:startSpell}[t] || (()=>{}))(); }
+}));
+
+/* ---------- 1. Карточки ---------- */
+function buildCards(){
+  $("#grid").innerHTML = WORDS.map((w,i) => `
+    <div class="fc" data-i="${i}">
+      <div class="fc-in">
+        <div class="face front">
+          <button class="tap" aria-label="Flip card: ${esc(w.en)}"></button>
+          <button class="say" aria-label="Listen: ${esc(w.en)}" data-say="${esc(w.en)}">🔊</button>
+          <div class="emo" aria-hidden="true">${w.e}</div>
+          <div class="word">${esc(w.en)}</div>
+          <div class="flip-tip">tap to flip</div>
+        </div>
+        <div class="face back">
+          <button class="tap" aria-label="Flip back"></button>
+          <button class="ru-btn" aria-label="Перевод на русский" aria-pressed="false">RU</button>
+          <button class="say" aria-label="Listen" data-say="${esc(w.en)}. ${esc(w.def)}">🔊</button>
+          <div class="def">${esc(w.def)}</div>
+          <div class="ru" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>`).join("");
+  $("#grid").addEventListener("click", e => {
+    const card = e.target.closest(".fc"); if(!card) return;
+    const w = WORDS[+card.dataset.i];
+    if(e.target.closest(".say")){ say(e.target.closest(".say").dataset.say); return; }
+    if(e.target.closest(".ru-btn")){
+      const btn = e.target.closest(".ru-btn"), ru = card.querySelector(".ru");
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on); ru.textContent = on ? w.ru : ""; return;
+    }
+    if(e.target.closest(".tap")){
+      const flipping = !card.classList.contains("flipped");
+      card.classList.toggle("flipped");
+      if(flipping) say(w.en);
+    }
+  });
+}
+
+/* ---------- 2. Соедини слово и объяснение ---------- */
+let mRound = 0, mRounds = [], mSel = null, mLeft = 0, mMist = 0, mOk = 0;
+function startMatch(){
+  const all = shuffle(WORDS);
+  mRounds = [all.slice(0,6), all.slice(6,12)]; mRound = 0; mMist = 0; mOk = 0;
+  drawMatch();
+}
+function drawMatch(){
+  const set = mRounds[mRound]; mSel = null; mLeft = set.length;
+  $("#m-score").textContent = `Round ${mRound+1} of 2`;
+  const words = shuffle(set), defs = shuffle(set);
+  $("#m-area").innerHTML = `<div class="match">
+    <div class="col">${words.map(w => `<button class="tile w" data-k="${esc(w.en)}">${esc(w.en)}</button>`).join("")}</div>
+    <div class="col">${defs.map(w => `<button class="tile d" data-k="${esc(w.en)}">${esc(w.def)}</button>`).join("")}</div>
+  </div>`;
+  fb("#m-fb");
+  $("#m-area").querySelectorAll(".tile").forEach(t => t.addEventListener("click", () => matchClick(t)));
+}
+function matchClick(t){
+  if(t.classList.contains("done")) return;
+  if(t.classList.contains("w")){
+    $("#m-area").querySelectorAll(".tile.w").forEach(x => x.classList.remove("sel"));
+    t.classList.add("sel"); mSel = t; say(t.dataset.k); return;
+  }
+  if(!mSel){ fb("#m-fb","bad","Сначала выбери слово слева, потом его объяснение."); return; }
+  const w = WORDS.find(x => x.en === mSel.dataset.k);
+  if(t.dataset.k === mSel.dataset.k){
+    mSel.classList.remove("sel"); mSel.classList.add("done"); t.classList.add("done");
+    mSel.disabled = true; t.disabled = true; mSel = null; mLeft--; mOk++;
+    fb("#m-fb","ok",`${praise()} «${w.en}» — ${w.ru}.`);
+    if(mLeft === 0) setTimeout(() => {
+      if(mRound === 0){ mRound = 1; drawMatch(); fb("#m-fb","ok","Первый раунд пройден! Теперь ещё 6 слов."); }
+      else finishMatch();
+    }, 900);
+  } else {
+    mMist++;
+    const other = WORDS.find(x => x.en === t.dataset.k);
+    t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
+    fb("#m-fb","bad",`Не пара. Это объяснение слова «${other.en}» (${other.ru}). А «${w.en}» — это ${w.ru}. Попробуй ещё раз.`);
+  }
+}
+function finishMatch(){
+  $("#m-score").textContent = "";
+  const msg = mMist === 0 ? "Без единой ошибки — отличная работа!" : `Ошибок: ${mMist}. Пройди ещё раз, чтобы закрепить слова.`;
+  $("#m-area").innerHTML = `<div class="done-box"><div class="emo">🏅</div><p class="task">All 12 matched!</p><p>${msg}</p><button class="btn" id="m-again">Play again</button></div>`;
+  fb("#m-fb");
+  $("#m-again").addEventListener("click", startMatch);
+}
+
+/* ---------- 3. Вставь слово в контекст ---------- */
+/* a — правильный ответ, opts — отвлекающие слова (подобраны так, чтобы подходил только один вариант),
+   key — подсказка в комментарии: какие слова в предложении указывают на ответ, tr — перевод предложения */
+const CONTEXT = [
+  {s:"Look! There is smoke and big flames. The house is on ___!", a:"fire", opts:["flood","lightning","danger"],
+   key:"smoke and flames — дым и пламя", tr:"Смотри! Дым и большое пламя. Дом горит!"},
+  {s:"It rained for three days. Now there is a ___ and the water is in our street.", a:"flood", opts:["fire","lightning","ambulance"],
+   key:"rained for three days, water — три дня шёл дождь, вода", tr:"Три дня шёл дождь. Теперь наводнение, и вода у нас на улице."},
+  {s:"There is a car accident! Phone the ___ on 112. They come very fast.", a:"emergency services", opts:["paramedic","fire engine","police car"],
+   key:"Phone ... on 112 — звонить по номеру 112; по телефону вызывают службы, а не машину или одного человека", tr:"Авария! Позвони в экстренные службы по номеру 112. Они приезжают очень быстро."},
+  {s:"The ___ has blue lights. It is chasing the thieves.", a:"police car", opts:["ambulance","fire engine","firefighter"],
+   key:"blue lights, chasing the thieves — синие огни, гонится за ворами", tr:"У полицейской машины синие огни. Она гонится за ворами."},
+  {s:"The ___ caught the thief and took him to the police station.", a:"police officer", opts:["paramedic","firefighter","ambulance"],
+   key:"caught the thief — поймал вора", tr:"Сотрудник полиции поймал вора и отвёз его в полицейский участок."},
+  {s:"A big red ___ with long ladders drove to the burning house.", a:"fire engine", opts:["police car","ambulance","police officer"],
+   key:"big red, long ladders — большая красная, длинные лестницы", tr:"Большая красная пожарная машина с длинными лестницами поехала к горящему дому."},
+  {s:"The ___ put out the flames with water and saved the cat.", a:"firefighter", opts:["paramedic","police officer","ambulance"],
+   key:"put out the flames with water — потушил пламя водой", tr:"Пожарный потушил пламя водой и спас кошку."},
+  {s:"Tom broke his leg. The ___ took him to hospital.", a:"ambulance", opts:["fire engine","police car","flood"],
+   key:"broke his leg, took him to hospital — сломал ногу, отвезла в больницу", tr:"Том сломал ногу. Скорая помощь отвезла его в больницу."},
+  {s:"The ___ jumped out of the ambulance and helped the hurt man.", a:"paramedic", opts:["firefighter","police officer","fire engine"],
+   key:"jumped out of the ambulance, helped the hurt man — выпрыгнул из скорой, помог раненому", tr:"Фельдшер выпрыгнул из машины скорой помощи и помог пострадавшему."},
+  {s:"There was a storm last night with thunder and ___.", a:"lightning", opts:["fire","flood","danger"],
+   key:"storm, thunder and ... — гроза, гром и ... (устойчивое сочетание thunder and lightning)", tr:"Прошлой ночью была гроза с громом и молнией."},
+  {s:"I don't like this weather. It's cold, wet and ___!", a:"awful", opts:["danger","fire","flood"],
+   key:"cold, wet and ... — после and нужно ещё одно прилагательное, как cold и wet", tr:"Мне не нравится эта погода. Холодно, мокро и ужасно!"},
+  {s:"___! Thin ice! Don't walk here!", a:"danger", opts:["awful","flood","lightning"],
+   key:"Thin ice! Don't walk here! — тонкий лёд, не ходи здесь: это предупреждение", tr:"Опасно! Тонкий лёд! Не ходи здесь!"}
+];
+let cOrder = [], cIdx = 0, cScore = 0, cLocked = false;
+const findW = en => WORDS.find(x => x.en === en);
+function startContext(){ cOrder = shuffle(CONTEXT); cIdx = 0; cScore = 0; drawContext(); }
+function sentHTML(q, filled){
+  const parts = q.s.split("___");
+  const g = filled ? `<span class="gap filled">${esc(q.a)}</span>` : `<span class="gap">&nbsp;?&nbsp;</span>`;
+  let first = parts[0], rest = parts[1];
+  if(filled && first === ""){ return `${g.replace(esc(q.a), esc(q.a.charAt(0).toUpperCase()+q.a.slice(1)))}${esc(rest)}`; }
+  return `${esc(first)}${g}${esc(rest)}`;
+}
+function drawContext(){
+  cLocked = false; fb("#c-fb");
+  if(cIdx >= cOrder.length){
+    $("#c-score").textContent = "";
+    const msg = cScore === 12 ? "Все 12 правильно — ты понимаешь слова в предложениях!" : `Правильно: ${cScore} из 12. Посмотри ещё раз на подсказки в предложениях и попробуй снова.`;
+    $("#c-area").innerHTML = `<div class="done-box"><div class="emo">📝</div><p class="task">Score: ${cScore} / 12</p><p>${msg}</p><button class="btn" id="c-again">Play again</button></div>`;
+    $("#c-again").addEventListener("click", startContext); return;
+  }
+  const q = cOrder[cIdx];
+  const opts = shuffle([q.a, ...q.opts]);
+  $("#c-score").textContent = `Sentence ${cIdx+1} of 12 · Score ${cScore}`;
+  $("#c-area").innerHTML = `<div class="sent"><span id="c-text">${sentHTML(q,false)}</span>
+      <button class="say hidden" aria-label="Listen to the sentence" id="c-say">🔊</button></div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-k="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  $("#c-area").querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
+    if(cLocked) return; cLocked = true;
+    let full = q.s.replace("___", q.a); full = full.charAt(0).toUpperCase() + full.slice(1);
+    $("#c-text").innerHTML = sentHTML(q,true);
+    $("#c-say").classList.remove("hidden");
+    $("#c-say").addEventListener("click", () => say(full));
+    if(o.dataset.k === q.a){
+      cScore++; o.classList.add("right");
+      fb("#c-fb","ok",`${praise()} «${q.a}» — ${findW(q.a).ru}. Подсказка была в словах: ${q.key}. Перевод: «${q.tr}»`);
+    } else {
+      const picked = findW(o.dataset.k);
+      o.classList.add("wrong");
+      $("#c-area").querySelector(`.opt[data-k="${CSS.escape(q.a)}"]`).classList.add("right");
+      fb("#c-fb","bad",`Не подходит: «${picked.en}» — это ${picked.ru}. Здесь нужно «${q.a}» — ${findW(q.a).ru}. Смотри на слова: ${q.key}. Перевод: «${q.tr}»`);
+    }
+    say(full);
+    const next = document.createElement("div"); next.className = "center"; next.style.marginTop = "12px";
+    next.innerHTML = `<button class="btn">Next</button>`;
+    $("#c-area").appendChild(next);
+    next.querySelector("button").addEventListener("click", () => { cIdx++; drawContext(); });
+  }));
+}
+
+/* ---------- 4. Напиши слово ---------- */
+let sOrder = [], sIdx = 0, sScore = 0, sTries = 0, sHint = 0, sDone = false;
+const norm = s => s.toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+function startSpell(){ sOrder = shuffle(WORDS); sIdx = 0; sScore = 0; drawSpell(); }
+function drawSpell(){
+  sTries = 0; sHint = 0; sDone = false; fb("#s-fb");
+  if(sIdx >= sOrder.length){
+    $("#s-score").textContent = "";
+    const msg = sScore === 12 ? "Все слова написаны с первой попытки — великолепно!" : `С первой попытки: ${sScore} из 12. Повтори трудные слова и сыграй ещё раз.`;
+    $("#s-area").innerHTML = `<div class="done-box"><div class="emo">✍️</div><p class="task">Score: ${sScore} / 12</p><p>${msg}</p><button class="btn" id="s-again">Play again</button></div>`;
+    $("#s-again").addEventListener("click", startSpell); return;
+  }
+  const w = sOrder[sIdx];
+  $("#s-score").textContent = `Word ${sIdx+1} of 12 · Score ${sScore}`;
+  $("#s-area").innerHTML = `<div class="q-card">
+      <button class="say" aria-label="Listen" id="s-say">🔊</button>
+      <div class="emo" aria-hidden="true">${w.e}</div>
+      <div class="def">${esc(w.def)}</div>
+    </div>
+    <div class="row">
+      <input id="s-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the word" placeholder="Write the word…">
+      <button class="btn" id="s-check">Check</button>
+      <button class="btn alt" id="s-hint">Hint</button>
+    </div>`;
+  const inp = $("#s-in");
+  $("#s-say").addEventListener("click", () => say(w.en));
+  $("#s-check").addEventListener("click", () => checkSpell(w));
+  inp.addEventListener("keydown", e => { if(e.key === "Enter") checkSpell(w); });
+  $("#s-hint").addEventListener("click", () => {
+    if(sDone) return;
+    sHint = Math.min(sHint + 1, w.en.length);
+    inp.value = w.en.slice(0, sHint); inp.focus();
+    fb("#s-fb","",`Подсказка: слово начинается на «${w.en.slice(0,sHint)}». В нём ${w.en.replace(/ /g,"").length} букв${w.en.includes(" ") ? ", и это два слова" : ""}.`);
+  });
+  inp.focus({preventScroll:true});
+}
+function checkSpell(w){
+  if(sDone){ sIdx++; drawSpell(); return; }
+  const inp = $("#s-in"), v = norm(inp.value);
+  if(!v){ fb("#s-fb","bad","Сначала напиши слово в поле."); return; }
+  sTries++;
+  if(v === w.en){
+    if(sTries === 1 && sHint === 0) sScore++;
+    sDone = true; say(w.en);
+    fb("#s-fb","ok",`${praise()} «${w.en}» — ${w.ru}. ${SPELL_TIPS[w.en]}`);
+    $("#s-check").textContent = "Next"; $("#s-hint").disabled = true;
+  } else if(sTries < 3){
+    fb("#s-fb","bad",`Пока не так. ${SPELL_TIPS[w.en]} Послушай 🔊 и попробуй ещё раз.`);
+  } else {
+    sDone = true; say(w.en);
+    fb("#s-fb","bad",`Правильно так: «${w.en}» — ${w.ru}. ${SPELL_TIPS[w.en]}`);
+    inp.value = w.en;
+    $("#s-check").textContent = "Next"; $("#s-hint").disabled = true;
+  }
+}
+
+buildCards();
+</script>
+</body>
+</html>
