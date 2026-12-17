@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM4 — Irregular verbs — Past Simple</title>
+<meta name="claude:search" content="Интерактивный тренажёр по английскому для детей: 20 неправильных глаголов в Past Simple. Пять разделов: таблица с озвучкой, выбор и ввод второй формы, предложения в контексте, конструктор утверждений, отрицаний и вопросов из карточек-слов, и мем-машина со смешными предложениями. Яркие карточки, крупный шрифт для показа на экране класса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16141f);--card:light-dark(#ffffff,#221f30);--ink:light-dark(#1d1b2b,#f4f1ff);--mute:light-dark(#5e5a73,#b6b1cc);--sun:light-dark(#ffd23f,#e0b520);--coral:light-dark(#e63956,#ff6b85);--teal:light-dark(#11877c,#3fd2c2);--line:light-dark(#ece6d6,#36324a);--ok:light-dark(#d9f7e9,#173b2f);--bad:light-dark(#ffe0e5,#4a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{background:var(--ink);color:var(--bg);font-weight:800}.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}.btn.hot{background:var(--coral);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:#1d1b2b;padding:26px 0 0}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:6px 0 16px;font-weight:700;max-width:60ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+.tabs button{flex:none;background:transparent;color:#1d1b2b;font-weight:800;border-radius:14px 14px 0 0;padding:10px 16px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:#1d1b2b;color:#ffd23f;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Irregular verbs: Past Simple</h1>
+    <p>SM4 · 20 самых нужных неправильных глаголов. Запомни форму → используй в предложении → переделай в «нет» и «вопрос» → посмейся над мемом.</p>
+    <div class="score" id="score"></div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="table" aria-selected="true">📋 Таблица</button>
+      <button role="tab" data-t="forms">1 · Формы</button>
+      <button role="tab" data-t="context">2 · Контекст</button>
+      <button role="tab" data-t="build">3 · + / − / ?</button>
+      <button role="tab" data-t="meme">4 · Мем-машина</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+section.pane{display:none}section.pane.on{display:block}
+.lead{color:var(--mute);margin:6px 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.vrow{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.vrow b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px}.vrow .p{color:var(--coral);font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:22px}
+.vrow small{display:block;color:var(--mute);font-size:14px}
+.say{background:transparent;padding:4px 8px;min-height:44px;font-size:20px;margin-left:auto}
+.rule{background:var(--card);border-left:6px solid var(--teal);border-radius:12px;padding:14px 18px;margin:20px 0}
+.rule code{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px;color:var(--teal)}
+</style>
+<main class="wrap">
+
+<section class="pane on" id="p-table">
+  <h2>20 глаголов</h2>
+  <p class="lead">Нажми 🔊, чтобы услышать. Красное — вторая форма (Past Simple).</p>
+  <div class="grid" id="vtable"></div>
+  <div class="rule">
+    <b>Главное правило:</b><br>
+    ➕ <code>I went</code> — вторая форма<br>
+    ➖ <code>I didn't go</code> — didn't + <u>первая</u> форма<br>
+    ❓ <code>Did you go?</code> — Did + кто + <u>первая</u> форма<br>
+    Глагол уже «потратил» прошлое на <b>did</b>, поэтому сам возвращается в первую форму. <b>didn't went</b> — ошибка!
+  </div>
+</section>
+
+<style>
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,36px);text-align:center;max-width:720px;margin:0 auto}
+.qcard .big{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:clamp(44px,9vw,72px);line-height:1}
+.qcard .ru{color:var(--mute);font-weight:700;margin:6px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{background:var(--bg);border:3px solid var(--line);font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:clamp(20px,4vw,28px);color:var(--ink)}
+.opts button.ok{background:var(--ok);border-color:var(--teal)}.opts button.no{background:var(--bad);border-color:var(--coral)}
+.mode{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.mode button[aria-pressed=true]{background:var(--teal);color:#fff}
+.inrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.inrow input{font:700 24px Fredoka,Nunito,system-ui,sans-serif;padding:8px 14px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,260px);text-align:center}
+.fb{min-height:32px;margin-top:14px;font-weight:800}
+.fb.ok{color:var(--teal)}.fb.no{color:var(--coral)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 auto 16px;max-width:720px}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.done{text-align:center}.done .big{font-size:60px}
+</style>
+<section class="pane" id="p-forms">
+  <h2>Задание 1. Вторая форма</h2>
+  <p class="lead">Выбирай или пиши Past Simple. Осторожно с ловушками: <b>goed</b>, <b>buyed</b> и формы настоящего времени (<b>goes</b>).</p>
+  <div class="mode"><button class="btn alt" id="mChoose" aria-pressed="true">Выбери</button><button class="btn alt" id="mType" aria-pressed="false">Напиши</button></div>
+  <div class="bar"><i id="fBar"></i></div>
+  <div class="qcard" id="fCard"></div>
+</section>
+
+<style>
+.ctx{font-size:clamp(22px,4vw,30px);font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.4;margin-bottom:18px}
+.ctx .gap{display:inline-block;min-width:120px;border-bottom:4px solid var(--coral);color:var(--coral)}
+.ctx em{color:var(--mute);font-style:normal;font-size:.75em}
+</style>
+<section class="pane" id="p-context">
+  <h2>Задание 2. В контексте</h2>
+  <p class="lead">Поставь глагол из скобок в Past Simple. Нажми Enter или «Проверить».</p>
+  <div class="bar"><i id="cBar"></i></div>
+  <div class="qcard" id="cCard"></div>
+</section>
+
+<style>
+.task{display:inline-block;border-radius:99px;padding:4px 14px;font-weight:800;color:#fff;margin-bottom:12px}
+.t-neg{background:var(--coral)}.t-q{background:#6a4bd8}.t-aff{background:var(--teal)}
+.src{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:clamp(24px,4.5vw,34px);margin-bottom:16px}
+.slot{min-height:70px;border:3px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+.slot.ok{border-color:var(--teal);border-style:solid;background:var(--ok)}.slot.no{border-color:var(--coral);border-style:solid;background:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tile{background:var(--sun);color:#1d1b2b;font:700 clamp(19px,3.5vw,24px) Fredoka,Nunito,system-ui,sans-serif;padding:6px 14px;border-radius:12px;box-shadow:0 3px 0 #c79c00}
+.tile.used{visibility:hidden}
+.punct{font:700 26px Fredoka,Nunito,system-ui,sans-serif}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:15px;margin-top:10px}
+</style>
+<section class="pane" id="p-build">
+  <h2>Задание 3. Утверждение · отрицание · вопрос</h2>
+  <p class="lead">Собери новое предложение из карточек. В колоде есть одна лишняя карточка-ловушка, её брать не надо. Нажми на карточку в рамке, чтобы вернуть её.</p>
+  <div class="bar"><i id="bBar"></i></div>
+  <div class="qcard" id="bCard"></div>
+</section>
+
+<style>
+.slots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.reel{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:14px 8px;font:700 clamp(17px,3vw,24px) Fredoka,Nunito,system-ui,sans-serif;min-height:90px;display:flex;align-items:center;justify-content:center}
+.reel.v{color:var(--coral);border-color:var(--coral)}
+.spin .reel{animation:wob .35s ease}
+@keyframes wob{0%{transform:translateY(-10px);opacity:.3}100%{transform:none;opacity:1}}
+.memeout{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 14px}
+.trans{display:grid;gap:8px;margin-top:12px}
+.trans div{background:var(--bg);border-radius:12px;padding:8px 12px;font:600 21px Fredoka,Nunito,system-ui,sans-serif;display:none}
+.trans div.show{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:190px}
+.mc .em{font-size:40px;line-height:1;white-space:nowrap}
+.mc .ru{color:var(--mute);font-weight:700}
+.mc .en{font:600 21px Fredoka,Nunito,system-ui,sans-serif;display:none}.mc .en b{color:var(--coral)}
+.mc .hk{font-size:15px;background:var(--bg);border-radius:10px;padding:6px 10px;display:none}
+.mc.open .en,.mc.open .hk{display:block}.mc.open .ru{display:none}
+.mc .tap{font-size:13px;color:var(--mute);margin-top:auto}
+.mc.open .tap{display:none}
+</style>
+<section class="pane" id="p-meme">
+  <h2>Задание 4. Мем-машина</h2>
+  <p class="lead">Дурацкие картинки запоминаются лучше, чем таблица. Покрути машину: кто → что сделал → с чем. Прочитай вслух, потом сам переделай в ➖ и ❓ и проверь себя кнопками.</p>
+  <div class="qcard" id="slot">
+    <div class="slots3"><div class="reel" id="r1">Who?</div><div class="reel v" id="r2">did what?</div><div class="reel" id="r3">…</div></div>
+    <div class="memeout" id="mOut">Нажми «Крутить!»</div>
+    <div class="acts">
+      <button class="btn hot" id="spin">🎰 Крутить!</button>
+      <button class="btn alt" id="shNeg">Покажи ➖</button>
+      <button class="btn alt" id="shQ">Покажи ❓</button>
+      <button class="btn alt" id="mSay">🔊</button>
+    </div>
+    <div class="trans"><div id="tNeg"></div><div id="tQ"></div></div>
+  </div>
+  <h3 style="margin-top:34px;font-size:30px">20 мемов-запоминалок</h3>
+  <p class="lead">Нажми на карточку: угадай по картинке и подсказке, кто что сделал, потом открой фразу и «звуковой крючок».</p>
+  <div class="cards" id="memes"></div>
+</section>
+
+</main>
+
+<script>
+{
+const V=[
+ {b:'go',p:'went',ru:'идти, ехать',d:['goed','goes'],
+  ctx:['Last summer we','to the sea.'],
+  em:'👵🛹🪩',mru:'Бабушка… на дискотеку… на скейте',men:'My grandma <b>went</b> to the disco on a skateboard.',hk:'went — как <b>вент</b>илятор: бабушка так крутилась на танцполе, что её сдуло. go → went совсем не похожи, это надо просто «увидеть».',
+  slot:['to the Moon in slippers','to school on a dragon']},
+ {b:'have',p:'had',ru:'иметь; есть (еду)',d:['haved','has'],
+  ctx:['I','pizza for lunch yesterday.'],
+  em:'🐶🎂🐱🐱🐱',mru:'У пса был день рождения… и 100 котов',men:'My dog <b>had</b> a birthday party with 100 cats.',hk:'had звучит как <b>head</b> (голова). У пса голова кругом от ста котов.',
+  slot:['breakfast with a crocodile','a party in the fridge']},
+ {b:'do',p:'did',ru:'делать',d:['doed','does'],
+  ctx:['She','her homework in ten minutes.'],
+  em:'👴📝2️⃣',mru:'Дедушка сделал мою домашку… и получил двойку',men:'Grandpa <b>did</b> my homework — and got a 2!',hk:'did — <b>дед</b>. Дед сделал. Did = дед.',
+  slot:['yoga on the roof','homework for a cow']},
+ {b:'see',p:'saw',ru:'видеть',d:['seed','sees'],
+  ctx:['We','a giraffe at the zoo.'],
+  em:'👀🪚',mru:'Я увидел… пилу',men:'I <b>saw</b> a saw.',hk:'saw — это ещё и слово «пила». «Я увидел пилу» = I saw a saw. Два одинаковых слова подряд!',
+  slot:['a pizza with legs','a ghost in the fridge']},
+ {b:'get',p:'got',ru:'получать',d:['getted','gets'],
+  ctx:['My brother','a new phone for his birthday.'],
+  em:'🐈‍⬛📱🍕🍕🍕',mru:'Кот-гот получил телефон и заказал 50 пицц',men:'My cat <b>got</b> a phone and ordered 50 pizzas.',hk:'got — <b>гот</b>. Чёрный кот-гот получил телефон.',
+  slot:['a smartphone for a fish','100 likes from penguins']},
+ {b:'make',p:'made',ru:'делать, готовить',d:['maked','makes'],
+  ctx:['Mum','pancakes on Sunday.'],
+  em:'👩‍🍳🎂🚌',mru:'Мама сделала торт размером с автобус',men:'Mum <b>made</b> a cake as big as a bus.',hk:'made — «мэйд» → <b>мёд</b>. Торт из мёда размером с автобус.',
+  slot:['a cake as big as a bus','a hat out of spaghetti']},
+ {b:'take',p:'took',ru:'брать, взять',d:['taked','tooked'],
+  ctx:['I','a photo of my cat.'],
+  em:'🐦🍟',mru:'Чайка… тук-тук… и забрала мои чипсы',men:'A seagull <b>took</b> my chips. Took-took-took!',hk:'took = <b>тук</b>! Чайка постучала клювом (тук-тук) и взяла.',
+  slot:['a selfie with a bear','my socks to the zoo']},
+ {b:'come',p:'came',ru:'приходить',d:['comed','comes'],
+  ctx:['Our friends','to my party.'],
+  em:'🐊🎉🍰',mru:'Крокодил пришёл на мой день рождения за тортом',men:'A crocodile <b>came</b> to my party for the cake.',hk:'came — «кейм» ≈ <b>cake</b> (торт). Крокодил пришёл за кейком.',
+  slot:['to school in pyjamas','to the party on a cow']},
+ {b:'say',p:'said',ru:'сказать',d:['sayed','says'],
+  ctx:['The teacher','"Good job!"'],
+  em:'🦜📢📚❌',mru:'Попугай сказал: «Сегодня без домашки!»',men:'The parrot <b>said</b>: "No homework today!"',hk:'said звучит как <b>sad</b> (грустный). Попугай сказал — учитель стал sad.',
+  slot:['"meow" at the meeting','"hello" to a potato']},
+ {b:'eat',p:'ate',ru:'есть, кушать',d:['eated','eats'],
+  ctx:['The dog','my sandwich!'],
+  em:'🐱🍔×8',mru:'Мой кот съел восемь бургеров',men:'My cat <b>ate</b> eight burgers.',hk:'ate и <b>eight</b> (восемь) звучат ОДИНАКОВО. Съел восемь = ate eight.',
+  slot:['eight burgers','a whole fridge']},
+ {b:'drink',p:'drank',ru:'пить',d:['drinked','drinks'],
+  ctx:['I','a glass of orange juice.'],
+  em:'🐘🍋🏊',mru:'Слон выпил весь лимонад в бассейне',men:'The elephant <b>drank</b> all the lemonade in the pool.',hk:'drink → drank: i меняется на a, как swim → swam. «Дринк-дрэнк» — бульк в слоне!',
+  slot:['a bath of lemonade','juice from a boot']},
+ {b:'buy',p:'bought',ru:'покупать',d:['buyed','brought'],
+  ctx:['Dad','a new bike.'],
+  em:'👨⛵🛁',mru:'Папа купил лодку для ванной',men:'Dad <b>bought</b> a boat for the bathroom.',hk:'bought и <b>boat</b> звучат почти одинаково. Купил лодку = bought a boat. Не путай с brought (принёс)!',
+  slot:['a boat for the bathroom','a camel on the Internet']},
+ {b:'give',p:'gave',ru:'давать',d:['gived','gives'],
+  ctx:['Grandma','me a present.'],
+  em:'🐕✋',mru:'Пёс сказал «Гав!» и дал мне лапу',men:'The dog <b>gave</b> me a high five. <b>Gave!</b>',hk:'gave — «гейв» → <b>гав</b>! Собака гавкнула и дала лапу.',
+  slot:['a high five to a shark','his homework to a cat']},
+ {b:'find',p:'found',ru:'находить',d:['finded','finds'],
+  ctx:['I','my keys under the bed.'],
+  em:'🎒🦖',mru:'Я нашёл динозавра в рюкзаке',men:'I <b>found</b> a dinosaur in my backpack.',hk:'found — «фаунд» → <b>фауна</b> (животные). Нашёл в рюкзаке целую фауну.',
+  slot:['a dinosaur in his backpack','a pizza under the bed']},
+ {b:'run',p:'ran',ru:'бегать',d:['runned','runs'],
+  ctx:['Tom','to the bus stop.'],
+  em:'🛋️💨🐈',mru:'Диван рано утром убежал от кота',men:'The sofa <b>ran</b> away from the cat.',hk:'ran — <b>рано</b>. Диван убежал рано утром, пока все спали.',
+  slot:['away from a carrot','around the school in flippers']},
+ {b:'swim',p:'swam',ru:'плавать',d:['swimmed','swims'],
+  ctx:['We','in the lake.'],
+  em:'🍕🛁',mru:'Пицца плавала в ванне',men:'A pizza <b>swam</b> in the bath.',hk:'swim → swam: одна буква i → a. Как drink → drank.',
+  slot:['in a bowl of soup','with a goldfish in the bath']},
+ {b:'sleep',p:'slept',ru:'спать',d:['sleeped','sleeps'],
+  ctx:['The baby','for three hours.'],
+  em:'🐻🎒💤',mru:'Медведь спал в моём школьном рюкзаке',men:'A bear <b>slept</b> in my school bag.',hk:'slept — «слепт» → <b>слепой</b>: глаза закрыты, спит. ee превращается в e + t.',
+  slot:['on the ceiling','in the teacher’s bag']},
+ {b:'write',p:'wrote',ru:'писать',d:['writed','writes'],
+  ctx:['I','a letter to Santa.'],
+  em:'🐹📖🧀',mru:'Хомяк написал книгу о сыре',men:'My hamster <b>wrote</b> a book about cheese.',hk:'wrote — «роут» → <b>рот</b>. Хомяк писал ртом, потому что лапки были в сыре.',
+  slot:['a book about cheese','a letter to a pizza']},
+ {b:'read',p:'read',ru:'читать',d:['readed','reads'],
+  ctx:['She','a book about space.'],
+  em:'🐶📕',mru:'Я прочитал меню на собачьем языке',men:'I <b>read</b> [red] the menu in Dog language.',hk:'Пишется так же, а звучит иначе: [ри:д] → [рэд], как <b>red</b> (красный). Меню было красное!',
+  slot:['a book to a cactus','the menu in Dog language']},
+ {b:'fly',p:'flew',ru:'летать',d:['flied','flies'],
+  ctx:['The bird','into the classroom.'],
+  em:'🐄✈️🏫🤧',mru:'Корова с гриппом пролетела над школой',men:'A cow with flu <b>flew</b> over our school.',hk:'flew и <b>flu</b> (грипп) звучат одинаково. Корова с гриппом улетела.',
+  slot:['over the school on a sofa','to Africa in a shopping trolley']}
+];
+
+/* Task 3 items: [source, type, answer, trap] — type: neg | q | aff */
+const B=[
+ ['I went to school.','neg',"I didn't go to school",'went'],
+ ['You played Roblox.','q','Did you play Roblox','played'],
+ ['She ate my cookies.','neg',"She didn't eat my cookies",'ate'],
+ ['They saw a shark.','q','Did they see a shark','saw'],
+ ['We swam in the sea.','neg',"We didn't swim in the sea",'swam'],
+ ['He bought a new game.','q','Did he buy a new game','bought'],
+ ["I didn't drink the milk.",'aff','I drank the milk','drink'],
+ ['Did she write a story?','aff','She wrote a story','write'],
+ ['Dad made breakfast.','neg',"Dad didn't make breakfast",'made'],
+ ['You found the treasure.','q','Did you find the treasure','found'],
+ ['The cat slept on my bed.','neg',"The cat didn't sleep on my bed",'slept'],
+ ['Your friends came to the party.','q','Did your friends come to the party','came'],
+ ["We didn't take the bus.",'aff','We took the bus','take'],
+ ['He ran to school.','neg',"He didn't run to school",'ran'],
+ ['She got a present.','q','Did she get a present','got'],
+ ['Did they read the comic?','aff','They read the comic','did'],
+ ['The bird flew away.','neg',"The bird didn't fly away",'flew'],
+ ['Grandma gave you money.','q','Did Grandma give you money','gave'],
+ ['I did my homework.','neg',"I didn't do my homework",'did'],
+ ['He said hello.','q','Did he say hello','said'],
+ ['You had fun.','q','Did you have fun','had']
+];
+const SUBJ=['My grandma','A shark','Our teacher','A dinosaur','My cat','A robot','A giant hamster','A tiny penguin','Dad','A crocodile'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+let voice=null;
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'').replace(/\[red\]/,''));u.lang='en-GB';u.rate=.9;if(voice)u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{const pick=()=>{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null};pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+
+const S={forms:[0,0],context:[0,0],build:[0,0]};
+function score(){$('score').innerHTML=`<span>Формы: ${S.forms[0]}/${S.forms[1]}</span><span>Контекст: ${S.context[0]}/${S.context[1]}</span><span>+ / − / ?: ${S.build[0]}/${S.build[1]}</span>`}
+score();
+
+/* tabs */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t))});
+
+/* table */
+$('vtable').innerHTML=V.map((v,i)=>`<div class="vrow"><div><b>${v.b}</b> → <span class="p">${v.p}</span><small>${v.ru}</small></div><button class="say" data-i="${i}" aria-label="Послушать ${v.b} ${v.p}">🔊</button></div>`).join('');
+$('vtable').addEventListener('click',e=>{const b=e.target.closest('.say');if(b){const v=V[b.dataset.i];speak(v.b+'. '+v.p)}});
+
+/* ---------- Task 1 ---------- */
+let fMode='choose',fQ=[],fI=0,fLock=false;
+function fStart(){fQ=shuf(V);fI=0;S.forms=[0,0];score();fShow()}
+function fShow(){
+ $('fBar').style.width=(fI/fQ.length*100)+'%';
+ if(fI>=fQ.length){$('fCard').innerHTML=`<div class="done"><div class="big">🏆</div><h3>${S.forms[0]} из ${S.forms[1]}</h3><p class="lead">${S.forms[0]>=18?'Супер! Ты знаешь формы.':'Повтори таблицу и попробуй ещё раз.'}</p><button class="btn hot" id="fAgain">Ещё раз</button></div>`;$('fAgain').onclick=fStart;return}
+ const v=fQ[fI];fLock=false;
+ let body;
+ if(fMode==='choose'){const o=shuf([v.p,...v.d]);body=`<div class="opts">${o.map(x=>`<button data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+ else body=`<form class="inrow" id="fForm"><input id="fIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Вторая форма"><button class="btn">Проверить</button></form>`;
+ $('fCard').innerHTML=`<div class="big">${v.b}</div><div class="ru">${v.ru} · Past Simple?</div>${body}<div class="fb" id="fFb"></div>`;
+ if(fMode==='choose')$('fCard').querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(b)fCheck(b.dataset.x,b)};
+ else{$('fForm').onsubmit=e=>{e.preventDefault();fCheck($('fIn').value)};$('fIn').focus()}
+}
+function fCheck(ans,btn){
+ if(fLock)return;fLock=true;const v=fQ[fI];const ok=norm(ans)===v.p;
+ S.forms[1]++;if(ok)S.forms[0]++;score();
+ if(btn){btn.classList.add(ok?'ok':'no');if(!ok)$('fCard').querySelectorAll('.opts button').forEach(b=>{if(b.dataset.x===v.p)b.classList.add('ok')})}
+ const trap=v.d.includes(norm(ans))?(norm(ans).endsWith('ed')?' Это ловушка: глагол неправильный, -ed не добавляем.':norm(ans)==='brought'?' brought — это от bring (принести).':' Это настоящее время, а нужно прошлое.'):'';
+ $('fFb').className='fb '+(ok?'ok':'no');$('fFb').innerHTML=ok?`✔ ${v.b} → ${v.p}`:`✘ Правильно: <b>${v.p}</b>.${trap}`;
+ speak(v.p);setTimeout(()=>{fI++;fShow()},ok?1100:2600);
+}
+function setMode(m){fMode=m;$('mChoose').setAttribute('aria-pressed',m==='choose');$('mType').setAttribute('aria-pressed',m==='type');fStart()}
+$('mChoose').onclick=()=>setMode('choose');$('mType').onclick=()=>setMode('type');
+fStart();
+
+/* ---------- Task 2 ---------- */
+let cQ=[],cI=0,cLock=false;
+function cStart(){cQ=shuf(V);cI=0;S.context=[0,0];score();cShow()}
+function cShow(){
+ $('cBar').style.width=(cI/cQ.length*100)+'%';
+ if(cI>=cQ.length){$('cCard').innerHTML=`<div class="done"><div class="big">🎯</div><h3>${S.context[0]} из ${S.context[1]}</h3><button class="btn hot" id="cAgain">Ещё раз</button></div>`;$('cAgain').onclick=cStart;return}
+ const v=cQ[cI];cLock=false;
+ $('cCard').innerHTML=`<div class="ctx">${esc(v.ctx[0])} <span class="gap" id="cGap">&nbsp;</span> ${esc(v.ctx[1])} <em>(${v.b})</em></div><form class="inrow" id="cForm"><input id="cIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Глагол в Past Simple"><button class="btn">Проверить</button></form><div class="fb" id="cFb"></div>`;
+ $('cForm').onsubmit=e=>{e.preventDefault();cCheck()};$('cIn').focus();
+}
+function cCheck(){
+ if(cLock)return;const a=norm($('cIn').value);if(!a)return;cLock=true;const v=cQ[cI];const ok=a===v.p;
+ S.context[1]++;if(ok)S.context[0]++;score();
+ $('cGap').textContent=v.p;$('cFb').className='fb '+(ok?'ok':'no');
+ $('cFb').innerHTML=ok?'✔ Верно!':`✘ Ты написал «${esc(a)}», а нужно <b>${v.p}</b>.`;
+ speak(v.ctx[0]+' '+v.p+' '+v.ctx[1]);setTimeout(()=>{cI++;cShow()},ok?1600:3000);
+}
+cStart();
+
+/* ---------- Task 3 ---------- */
+const TT={neg:['t-neg','➖ Сделай отрицание','.'],q:['t-q','❓ Сделай вопрос','?'],aff:['t-aff','➕ Сделай утверждение','.']};
+let bQ=[],bI=0,bPick=[],bTiles=[],bDone=false;
+function bStart(){bQ=shuf(B);bQ.sort((a,b)=>(b[0]==='I went to school.')-(a[0]==='I went to school.')||(b[0]==='You played Roblox.')-(a[0]==='You played Roblox.'));bI=0;S.build=[0,0];score();bShow()}
+function bShow(){
+ $('bBar').style.width=(bI/bQ.length*100)+'%';
+ if(bI>=bQ.length){$('bCard').innerHTML=`<div class="done"><div class="big">🧩</div><h3>${S.build[0]} из ${S.build[1]} с первой попытки</h3><button class="btn hot" id="bAgain">Ещё раз</button></div>`;$('bAgain').onclick=bStart;return}
+ const [src,t,ans,trap]=bQ[bI];bPick=[];bDone=false;bTried=false;
+ bTiles=shuf([...ans.split(' '),trap]);
+ $('bCard').innerHTML=`<span class="task ${TT[t][0]}">${TT[t][1]}</span><div class="src">${esc(src)}</div><div class="slot" id="bSlot"></div><div class="bank" id="bBank"></div><div class="acts"><button class="btn" id="bCheck">Проверить</button><button class="btn alt" id="bReset">Сбросить</button><button class="btn alt" id="bSkip">Показать ответ</button></div><div class="fb" id="bFb"></div><div class="hint">${t==='neg'?'Подсказка: didn’t + 1-я форма':t==='q'?'Подсказка: Did + кто + 1-я форма':'Подсказка: без did — значит 2-я форма'}</div>`;
+ bRender();
+ $('bBank').onclick=e=>{const b=e.target.closest('.tile');if(!b||bDone)return;const i=+b.dataset.i;if(!bPick.includes(i)){bPick.push(i);bRender()}};
+ $('bSlot').onclick=e=>{const b=e.target.closest('.tile');if(!b||bDone)return;bPick=bPick.filter(x=>x!==+b.dataset.i);bRender()};
+ $('bReset').onclick=()=>{if(!bDone){bPick=[];bRender()}};
+ $('bCheck').onclick=bCheck;$('bSkip').onclick=()=>bReveal(false);
+}
+let bTried=false;
+function bRender(){
+ const t=bQ[bI][1];
+ $('bBank').innerHTML=bTiles.map((w,i)=>`<button class="tile${bPick.includes(i)?' used':''}" data-i="${i}">${esc(w)}</button>`).join('');
+ $('bSlot').className='slot';
+ $('bSlot').innerHTML=bPick.map(i=>`<button class="tile" data-i="${i}">${esc(bTiles[i])}</button>`).join('')+(bPick.length?`<span class="punct">${TT[t][2]}</span>`:'');
+}
+function bCheck(){
+ if(bDone||!bPick.length)return;const [src,t,ans,trap]=bQ[bI];
+ const got=bPick.map(i=>bTiles[i]).join(' ');const ok=got===ans;
+ if(!bTried){S.build[1]++;if(ok)S.build[0]++;score();bTried=true}
+ if(ok){bReveal(true)}
+ else{$('bSlot').className='slot no';const usedTrap=bPick.some(i=>bTiles[i]===trap)&&!ans.split(' ').includes(trap);
+  $('bFb').className='fb no';$('bFb').textContent=usedTrap?`Ловушка! «${trap}» здесь лишнее. Попробуй ещё.`:'Пока не так. Проверь порядок слов и попробуй ещё.'}
+}
+function bReveal(ok){
+ const [src,t,ans]=bQ[bI];if(!bTried){S.build[1]++;score();bTried=true}bDone=true;
+ const full=ans+TT[t][2];
+ $('bSlot').className='slot '+(ok?'ok':'no');$('bSlot').innerHTML=`<span class="punct">${esc(full)}</span>`;
+ $('bFb').className='fb '+(ok?'ok':'no');$('bFb').textContent=ok?'✔ Отлично!':'Вот так правильно ☝️';
+ speak(full);
+ $('bCheck').textContent='Дальше →';$('bCheck').onclick=()=>{bI++;bShow()};
+}
+bStart();
+
+/* ---------- Task 4 ---------- */
+let cur=null;
+const low=s=>/^(My|A|Our|The)\b/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+$('spin').onclick=()=>{
+ const v=V[Math.floor(Math.random()*V.length)],s=SUBJ[Math.floor(Math.random()*SUBJ.length)],o=v.slot[Math.floor(Math.random()*v.slot.length)];
+ cur={v,s,o};$('slot').classList.remove('spin');void $('slot').offsetWidth;$('slot').classList.add('spin');
+ $('r1').textContent=s;$('r2').textContent=v.p;$('r3').textContent=o;
+ $('mOut').innerHTML=`${esc(s)} <span style="color:var(--coral)">${v.p}</span> ${esc(o)}.`;
+ $('tNeg').textContent=`➖ ${s} didn't ${v.b} ${o}.`;$('tQ').textContent=`❓ Did ${low(s)} ${v.b} ${o}?`;
+ $('tNeg').classList.remove('show');$('tQ').classList.remove('show');
+};
+$('shNeg').onclick=()=>{if(cur){$('tNeg').classList.add('show');speak($('tNeg').textContent.slice(2))}};
+$('shQ').onclick=()=>{if(cur){$('tQ').classList.add('show');speak($('tQ').textContent.slice(2))}};
+$('mSay').onclick=()=>{if(cur)speak($('mOut').textContent)};
+$('memes').innerHTML=V.map((v,i)=>`<button class="mc" data-i="${i}"><span class="em">${v.em}</span><span class="ru">${v.mru}</span><span class="en">${v.men}</span><span class="hk">🪝 ${v.hk}</span><span class="tap">${v.b} → ? · нажми</span></button>`).join('');
+$('memes').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c)return;c.classList.toggle('open');if(c.classList.contains('open'))speak(V[c.dataset.i].men)});
+}
+</script>
+</body>
+</html>
